@@ -1,0 +1,30 @@
+{
+  "name": "casc",
+  "version": "0.1.0",
+  "description": "Context-Aware Support Chatbot - Multi-layer AI assistant framework",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build:ordered",
+    "build:ordered": "npm run build -w @casc/core && npm run build -w @casc/adapter-dmm && npm run build -w @casc/mcp-bronze && npm run build -w @casc/mcp-silver && npm run build -w @casc/mcp-gold && npm run build -w @casc/orchestrator && npm run build -w @casc/chat",
+    "build:all": "npm run build --workspaces",
+    "clean": "npm run clean --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "start:bronze": "node packages/casc-mcp-bronze/dist/server.js",
+    "start:silver": "node packages/casc-mcp-silver/dist/server.js",
+    "start:gold": "node packages/casc-mcp-gold/dist/server.js",
+    "lint": "eslint packages/*/src/**/*.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+        "@types/node": "^20.10.0",
+    "eslint": "^8.55.0",
+    "prettier": "^3.1.0",
+    "typescript": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
